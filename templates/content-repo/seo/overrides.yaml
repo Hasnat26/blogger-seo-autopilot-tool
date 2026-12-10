@@ -1,0 +1,7 @@
+# Hand-written SEO for existing posts, keyed by post URL. `plan` uses these instead of Gemini.
+# "https://YOURBLOG.blogspot.com/2026/04/blog-post_19.html":
+#   labels: ["ছোট গল্প", "পারিবারিক গল্প"]
+#   search_description: "≤150 characters"
+# "https://YOURBLOG.blogspot.com/2010/12/hello.html":
+#   skip: "thin page"
+{}

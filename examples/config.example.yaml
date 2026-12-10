@@ -1,0 +1,42 @@
+# Blogger SEO Autopilot — configuration
+# Nothing secret goes here. Secrets live in GitHub Secrets / environment variables:
+#   BLOGGER_CLIENT_ID, BLOGGER_CLIENT_SECRET, BLOGGER_REFRESH_TOKEN, GEMINI_API_KEY
+
+blog_id: "YOUR_BLOG_ID"   # your Blogger blog ID
+language: "Bangla"
+overrides_file: "seo/overrides.yaml"   # hand-written SEO; these posts never go to Gemini
+
+gemini:
+  model: "gemini-2.5-flash"             # override with env GEMINI_MODEL if Google renames/retires it
+  temperature: 0.2
+  min_interval_seconds: 7               # spacing between requests to stay inside free-tier rate limits
+
+labels:
+  # Fixed taxonomy. The model may ONLY choose from this list (1-3 per post).
+  # A small, stable label set builds topic pages that rank; free-form labels fragment them.
+  taxonomy:
+    # Genre labels shaped like what Bangla readers search for ("…গল্প"), mirroring how large Bangla
+    # literature sites organise their category pages. Search volumes are not verified; review after
+    # 3 months of Search Console data.
+    - "ছোট গল্প"
+    - "জীবনমুখী গল্প"
+    - "পারিবারিক গল্প"
+    - "গ্রামের গল্প"
+    - "হাসির গল্প"
+    - "অনুপ্রেরণার গল্প"
+    - "স্মৃতিকথা"
+    - "সমসাময়িক ভাবনা"
+  min_per_post: 1
+  max_per_post: 3
+  keep_existing: true                    # never remove labels a human added
+
+search_description:
+  max_chars: 150                         # Blogger search description / meta description length target
+
+safety:
+  change_titles: false                   # titles are never changed (protects URLs, rankings, authorial voice)
+  max_posts_per_apply: 50
+
+publish:
+  stories_dir: "stories"                 # one Markdown file per story, front matter decides when it goes live
+  as_draft: false                        # true = create as Blogger draft for a final look before going live

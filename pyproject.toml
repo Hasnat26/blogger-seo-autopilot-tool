@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "blogger-seo-autopilot"
+version = "0.2.0"
+description = "Human-approved SEO and publishing automation for Blogger, free on GitHub Actions"
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Md. Abul Hasnat" }]
+requires-python = ">=3.10"
+dependencies = ["requests>=2.31", "PyYAML>=6.0", "Markdown>=3.5"]
+keywords = ["blogger", "blogspot", "seo", "gemini", "github-actions", "bangla"]
+
+[project.optional-dependencies]
+auth = ["google-auth-oauthlib>=1.0"]
+dev = ["pytest>=7"]
+
+[project.scripts]
+seo-autopilot = "seo_autopilot.__main__:main"
+
+[project.urls]
+Homepage = "https://github.com/Hasnat26/blogger-seo-autopilot-tool"
+"Live example" = "https://hasnatece26.blogspot.com"
+
+[tool.setuptools]
+packages = ["seo_autopilot"]

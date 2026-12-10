@@ -1,0 +1,83 @@
+name: SEO autopilot
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "plan = dry-run report (changes nothing) · apply = write approved labels"
+        type: choice
+        options: [plan, apply]
+        default: plan
+      plan_file:
+        description: "apply: which plan to apply"
+        default: plans/latest.json
+      limit:
+        description: "apply: max posts this run (use 2-3 the first time; empty = all)"
+        default: ""
+      include_all:
+        description: "plan: also re-evaluate posts that already have taxonomy labels"
+        type: boolean
+        default: false
+  schedule:
+    - cron: "17 3 * * 1"   # Mondays 09:17 Dhaka: dry-run plan for new, unlabelled posts
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: blog-writes
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+      GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+      MODE: ${{ inputs.mode || 'plan' }}
+      PLAN_FILE: ${{ inputs.plan_file || 'plans/latest.json' }}
+      LIMIT: ${{ inputs.limit }}
+      INCLUDE_ALL: ${{ inputs.include_all && '--all' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "blogger-seo-autopilot @ git+https://github.com/Hasnat26/blogger-seo-autopilot-tool"
+
+      - name: Plan (dry-run)
+        if: env.MODE == 'plan'
+        run: seo-autopilot plan $INCLUDE_ALL
+
+      - name: Apply approved plan
+        if: env.MODE == 'apply'
+        run: seo-autopilot apply "$PLAN_FILE" ${LIMIT:+--limit "$LIMIT"}
+
+      - name: Report to job summary
+        if: always()
+        run: |
+          f=$( [ "$MODE" = apply ] && echo "${PLAN_FILE%.json}.md" || ls -t plans/plan-*.md 2>/dev/null | head -1 )
+          [ -n "$f" ] && [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY" || true
+
+      - name: Commit plans / backups
+        if: success()
+        run: |
+          git config user.name "seo-autopilot[bot]"
+          git config user.email "seo-autopilot@users.noreply.github.com"
+          git add plans backups
+          git diff --cached --quiet || git commit -m "seo-autopilot: ${MODE} $(date -u +%Y-%m-%dT%H:%MZ) [skip ci]"
+          git push
+
+      - name: Open an issue on failure
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create \
+            --title "SEO autopilot failed (${MODE}) — $(date -u +%Y-%m-%d)" \
+            --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Most common causes: expired BLOGGER_REFRESH_TOKEN (docs/SETUP.md step 2) or a retired GEMINI_MODEL."

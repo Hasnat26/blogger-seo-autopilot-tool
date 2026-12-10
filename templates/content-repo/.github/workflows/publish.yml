@@ -1,0 +1,75 @@
+name: Publish approved stories
+
+# Fires when a story file changes on main. Only files with `status: approved` and no post_id are posted.
+on:
+  push:
+    branches: [main]
+    paths: ["stories/**.md"]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "validate only, post nothing"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: blog-writes
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      BLOGGER_CLIENT_ID: ${{ secrets.BLOGGER_CLIENT_ID }}
+      BLOGGER_CLIENT_SECRET: ${{ secrets.BLOGGER_CLIENT_SECRET }}
+      BLOGGER_REFRESH_TOKEN: ${{ secrets.BLOGGER_REFRESH_TOKEN }}
+      DRY: ${{ inputs.dry_run && '--dry-run' || '' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "blogger-seo-autopilot @ git+https://github.com/Hasnat26/blogger-seo-autopilot-tool"
+
+      - name: Publish
+        run: seo-autopilot publish $DRY
+
+      - name: Commit post IDs back into story files
+        if: always()
+        run: |
+          git config user.name "seo-autopilot[bot]"
+          git config user.email "seo-autopilot@users.noreply.github.com"
+          git add stories
+          git diff --cached --quiet || { git commit -m "publish: record post IDs [skip ci]" && git pull --rebase && git push; }
+
+      - name: Open a checklist issue per published story (search description is manual)
+        if: always() && hashFiles('publish-results.json') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python - <<'PY'
+          import json, subprocess
+          for r in json.load(open("publish-results.json", encoding="utf-8")):
+              if r["status"] in ("published", "blogger_draft"):
+                  body = (f"Post: {r.get('url')}\n\nBlogger's API cannot set the search description. "
+                          f"Open the post in Blogger → Post settings → Search description, paste:\n\n"
+                          f"```\n{r['search_description']}\n```\n\nThen close this issue.")
+                  subprocess.run(["gh", "issue", "create", "--title", f"Paste search description: {r['title']}",
+                                  "--body", body], check=True)
+              elif r["status"] == "error":
+                  subprocess.run(["gh", "issue", "create", "--title", f"Story not published: {r['file']}",
+                                  "--body", "\n".join("- " + e for e in r["errors"])], check=True)
+          PY
+
+      - name: Open an issue if the run crashed
+        if: failure() && hashFiles('publish-results.json') == ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue create --title "Publish run failed — $(date -u +%Y-%m-%d)" \
+            --body "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}. Usually an expired BLOGGER_REFRESH_TOKEN."

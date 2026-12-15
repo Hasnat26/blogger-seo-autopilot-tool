@@ -6,18 +6,19 @@
 
 **Review-first SEO and publishing automation for Blogger. People write the stories; the tool handles the routine work.**
 
-[![tests](https://github.com/Hasnat26/blogger-seo-autopilot-tool/actions/workflows/tests.yml/badge.svg)](https://github.com/Hasnat26/blogger-seo-autopilot-tool/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
-![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue)
-![Cost: $0](https://img.shields.io/badge/cost-%240-brightgreen)
+[![Tests](https://img.shields.io/github/actions/workflow/status/Hasnat26/blogger-seo-autopilot-tool/tests.yml?branch=main&style=for-the-badge&label=Tests)](https://github.com/Hasnat26/blogger-seo-autopilot-tool/actions/workflows/tests.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-25324b?style=for-the-badge)](LICENSE)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B-3776ab?style=for-the-badge&logo=python&logoColor=white)](pyproject.toml)
+[![Cost: $0](https://img.shields.io/badge/Cost-%240-168a78?style=for-the-badge)](#why)
 [![Live blog example](https://img.shields.io/badge/Live%20example-Bangla%20blog-f47b20?style=for-the-badge&logo=blogger&logoColor=white)](https://hasnatece26.blogspot.com/)
 
 [Why](#why) · [Architecture](#architecture-public-engine-private-content) · [Workflows](#workflows-in-your-private-repo) · [Security](#security) · [License](#license)
 
 </div>
 
-**SEO and publishing automation for [Blogger](https://www.blogger.com) where a person approves every change.**
-It runs on GitHub Actions at no cost. People write the stories; the tool does the routine work around them.
+---
+
+It runs on GitHub Actions at no cost, and a person approves every change to the [Blogger](https://www.blogger.com) blog.
 
 **Live example:** [শিরোনামহীন — hasnatece26.blogspot.com](https://hasnatece26.blogspot.com), a Bangla literary blog
 that runs on this tool. Read the stories there. They are not kept in this repo.

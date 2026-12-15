@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360">
+  <defs>
+    <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#21142b"/><stop offset="1" stop-color="#52302c"/></linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#fff" opacity=".05"/></pattern>
+  </defs>
+  <rect width="1200" height="360" rx="26" fill="url(#bg)"/>
+  <rect width="1200" height="360" rx="26" fill="url(#grid)"/>
+  <circle cx="1040" cy="180" r="180" fill="#f19b43" opacity=".13"/>
+  <text x="64" y="77" fill="#f3bd82" font-family="Arial,sans-serif" font-size="16" font-weight="700" letter-spacing="3">HUMAN-REVIEWED · BLOGGER AUTOMATION</text>
+  <text x="64" y="151" fill="#fff" font-family="Arial,sans-serif" font-size="58" font-weight="700">Blogger SEO Autopilot</text>
+  <text x="64" y="201" fill="#e2d4d2" font-family="Arial,sans-serif" font-size="25">Plan every change. Review it. Publish with confidence.</text>
+  <rect x="64" y="246" width="132" height="42" rx="21" fill="#f2a64e"/>
+  <text x="130" y="273" text-anchor="middle" fill="#2b1d1b" font-family="Arial,sans-serif" font-size="15" font-weight="700">DRY RUN FIRST</text>
+  <rect x="212" y="246" width="172" height="42" rx="21" fill="#fff" opacity=".12" stroke="#f3bd82"/>
+  <text x="298" y="273" text-anchor="middle" fill="#fff3e4" font-family="Arial,sans-serif" font-size="15" font-weight="700">HUMAN APPROVAL</text>
+  <circle cx="897" cy="179" r="64" fill="#f47b20"/>
+  <text x="897" y="201" text-anchor="middle" fill="#fff" font-family="Georgia,serif" font-size="76" font-weight="700">B</text>
+  <rect x="987" y="76" width="151" height="57" rx="15" fill="#fff" opacity=".95"/>
+  <text x="1062" y="110" text-anchor="middle" fill="#553326" font-family="Arial,sans-serif" font-size="15" font-weight="700">PLAN</text>
+  <path d="M962 179h25" stroke="#f3bd82" stroke-width="4" stroke-linecap="round"/>
+  <path d="m981 171 9 8-9 8" fill="none" stroke="#f3bd82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="987" y="151" width="151" height="57" rx="15" fill="#fff" opacity=".95"/>
+  <text x="1062" y="185" text-anchor="middle" fill="#553326" font-family="Arial,sans-serif" font-size="15" font-weight="700">REVIEW</text>
+  <path d="M962 254h25" stroke="#f3bd82" stroke-width="4" stroke-linecap="round"/>
+  <path d="m981 246 9 8-9 8" fill="none" stroke="#f3bd82" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="987" y="226" width="151" height="57" rx="15" fill="#fff" opacity=".95"/>
+  <text x="1062" y="260" text-anchor="middle" fill="#553326" font-family="Arial,sans-serif" font-size="15" font-weight="700">PUBLISH</text>
+</svg>

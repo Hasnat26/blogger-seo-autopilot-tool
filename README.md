@@ -88,7 +88,7 @@ containing it, so adding it to a post takes about 30 seconds of copy and paste.
 ## CLI
 
 ```bash
-pip install "blogger-seo-autopilot @ git+https://github.com/Hasnat26/blogger-seo-autopilot-tool"
+pip install "blogger-seo-autopilot @ git+https://github.com/Hasnat26/blogger-seo-autopilot-tool@v0.2.0"
 seo-autopilot check                      # offline: validate config, overrides, stories
 seo-autopilot plan --limit 5             # dry-run
 seo-autopilot apply plans/latest.json --limit 3

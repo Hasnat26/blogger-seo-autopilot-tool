@@ -12,7 +12,7 @@
 
 ## ২. Refresh token নেওয়া
 ```bash
-pip install "blogger-seo-autopilot[auth] @ git+https://github.com/Hasnat26/blogger-seo-autopilot-tool"
+pip install "blogger-seo-autopilot[auth] @ git+https://github.com/Hasnat26/blogger-seo-autopilot-tool@v0.2.0"
 seo-autopilot auth client_secret.json
 ```
 ব্রাউজারে ব্লগের মালিক Google অ্যাকাউন্ট দিয়ে লগইন → টার্মিনালে ৩টা মান আসবে।

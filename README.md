@@ -40,12 +40,34 @@ and post without review.
 
 ## Architecture: public engine, private content
 
-```
-blogger-seo-autopilot (this repo, public)        your-blog-content (PRIVATE, from templates/content-repo)
-  seo_autopilot/  ← the tool                       config.yaml, seo/overrides.yaml
-  tests/                                           stories/*.md   ← drafts stay private until published
-  templates/content-repo/  ──── copy once ───►     .github/workflows/  ← pip install this tool @ a tag
-                                                   Secrets: Blogger OAuth, optional Gemini key
+```mermaid
+flowchart TB
+    subgraph Public["Public repository"]
+        Engine["Python engine · seo_autopilot"]
+        Templates["Reusable content templates"]
+    end
+    subgraph Private["Private repo or local workspace"]
+        Content["Config · taxonomy · stories"]
+        Review["Human review and approval"]
+        Runner["Private Actions or local CLI"]
+        Secrets["Private OAuth credentials"]
+    end
+    Templates -.->|Copy once| Content
+    Engine -->|Install pinned version| Runner
+    Content --> Runner
+    Runner -->|Plan or preview| Review
+    Review -->|Approved changes| Runner
+    Secrets --> Runner
+    Runner -->|Apply labels or publish approved stories| Blogger["Blogger API"]
+
+    classDef publicNode fill:#0e7490,stroke:#67e8f9,color:#ffffff
+    classDef privateNode fill:#6b21a8,stroke:#d8b4fe,color:#ffffff
+    classDef processNode fill:#166534,stroke:#86efac,color:#ffffff
+    classDef reviewNode fill:#92400e,stroke:#fcd34d,color:#ffffff
+    class Engine,Templates publicNode
+    class Content,Secrets privateNode
+    class Runner,Blogger processNode
+    class Review reviewNode
 ```
 
 Nothing in this public repo can write to a blog. It holds no secrets and no workflow that uses credentials.
